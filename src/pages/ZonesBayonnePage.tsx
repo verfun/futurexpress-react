@@ -1,4 +1,5 @@
 import React from 'react'
+import { MapPin } from 'lucide-react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import FloatingCta from '../components/FloatingCta'
@@ -22,11 +23,11 @@ const ZonesBayonnePage: React.FC = () => {
         <section>
           <div className="container">
             <div className="info-box">
-              <strong>📍 Secteur couvert :</strong> Bayonne, Anglet, Biarritz, Saint-Jean-de-Luz, Hendaye.
+              <strong><MapPin size={16} strokeWidth={2} className="mr-1" /> Secteur couvert :</strong> Bayonne, Anglet, Biarritz, Saint-Jean-de-Luz, Hendaye.
               Départs quotidiens depuis notre base de Pau.
             </div>
 
-            <div className="cards-grid" style={{ marginTop: 40 }}>
+            <div className="cards-grid" style={{ marginTop: 'var(--space-xl)' }}>
               <div className="card">
                 <h3>Liaisons quotidiennes directes</h3>
                 <p>
@@ -50,7 +51,7 @@ const ZonesBayonnePage: React.FC = () => {
               </div>
             </div>
 
-            <div style={{ textAlign: 'center', marginTop: 40 }}>
+            <div style={{ textAlign: 'center', marginTop: 'var(--space-xl)' }}>
               <a href="/zones-desservies" className="btn btn-primary">
                 Retour vers toutes nos zones d'intervention
               </a>

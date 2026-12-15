@@ -1,4 +1,5 @@
 import React from 'react'
+import { Building2 } from 'lucide-react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import FloatingCta from '../components/FloatingCta'
@@ -23,11 +24,11 @@ const ServicesDernierKilometrePage: React.FC = () => {
         <section>
           <div className="container">
             <div className="info-box">
-              <strong>🏙️ Zone :</strong> Hyper-centre de Pau et zones d'activités de l'agglomération paloise et du
+              <strong><Building2 size={16} strokeWidth={2} className="mr-1" /> Zone :</strong> Hyper-centre de Pau et zones d'activités de l'agglomération paloise et du
               Béarn. Distribution fine avec ponctualité exemplaire.
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 32 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-xl)' }}>
               <div className="card">
                 <h3>Distribution fine</h3>
                 <p>
@@ -51,7 +52,7 @@ const ServicesDernierKilometrePage: React.FC = () => {
               </div>
             </div>
 
-            <div style={{ textAlign: 'center', marginTop: 40 }}>
+            <div style={{ textAlign: 'center', marginTop: 'var(--space-xl)' }}>
               <Button href="/devis" variant="primary" className="btn-lg">
                 Demander un devis dernière kilomètre
               </Button>

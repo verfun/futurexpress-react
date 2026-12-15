@@ -1,4 +1,5 @@
 import React from 'react';
+import { ClipboardList, MapPin, Phone, ShieldCheck, Zap } from 'lucide-react';
 import Button from './Button';
 
 interface HeroProps {
@@ -17,17 +18,17 @@ const Hero: React.FC<HeroProps> = ({ title, subtitle, showButtons = true }) => {
           {showButtons && (
             <div className="hero-buttons">
               <Button href="/devis" variant="primary" className="btn-lg">
-                📋 Demander un devis express
+                <ClipboardList size={18} strokeWidth={2} className="mr-2" /> Demander un devis express
               </Button>
               <Button href="tel:0616633390" variant="outline" className="btn-lg">
-                📞 06 16 63 33 90
+                <Phone size={18} strokeWidth={2} className="mr-2" /> 06 16 63 33 90
               </Button>
             </div>
           )}
           <div className="hero-badges">
-            <div className="badge">⚡ Intervention 24/7</div>
-            <div className="badge">🛡️ Marchandises assurées</div>
-            <div className="badge">📍 Nouvelle-Aquitaine</div>
+            <div className="badge"><Zap size={14} strokeWidth={2} className="mr-2" /> Intervention 24/7</div>
+            <div className="badge"><ShieldCheck size={14} strokeWidth={2} className="mr-2" /> Marchandises assurées</div>
+            <div className="badge"><MapPin size={14} strokeWidth={2} className="mr-2" /> Nouvelle-Aquitaine</div>
           </div>
         </div>
       </div>

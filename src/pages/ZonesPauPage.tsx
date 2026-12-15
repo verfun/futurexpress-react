@@ -1,4 +1,5 @@
 import React from 'react'
+import { MapPin } from 'lucide-react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import FloatingCta from '../components/FloatingCta'
@@ -22,11 +23,11 @@ const ZonesPauPage: React.FC = () => {
         <section>
           <div className="container">
             <div className="info-box">
-              <strong>📍 Secteur couvert :</strong> Pau centre, Lons, Lescar, Billère, Jurançon, Gan, Bizanos.
+              <strong><MapPin size={16} strokeWidth={2} className="mr-1" /> Secteur couvert :</strong> Pau centre, Lons, Lescar, Billère, Jurançon, Gan, Bizanos.
               Interventions depuis notre dépôt basé à Pau (64000).
             </div>
 
-            <div className="cards-grid" style={{ marginTop: 40 }}>
+            <div className="cards-grid" style={{ marginTop: 'var(--space-xl)' }}>
               <div className="card">
                 <h3>Enlèvement sous délai garanti</h3>
                 <p>
@@ -50,7 +51,7 @@ const ZonesPauPage: React.FC = () => {
               </div>
             </div>
 
-            <div style={{ textAlign: 'center', marginTop: 40 }}>
+            <div style={{ textAlign: 'center', marginTop: 'var(--space-xl)' }}>
               <a href="/zones-desservies" className="btn btn-primary">
                 Retour vers toutes nos zones d'intervention
               </a>

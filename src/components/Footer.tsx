@@ -1,4 +1,5 @@
 import React from 'react';
+import { ClipboardList, Mail, MapPin, Phone } from 'lucide-react';
 import { servicesLinks, zonesLinks, infoLinks } from '@/data/navigation';
 
 const Footer: React.FC = () => {
@@ -14,9 +15,9 @@ const Footer: React.FC = () => {
               Transport public routier léger de marchandises (&lt; 3,5t). Inscrit au Registre des Transporteurs de Nouvelle-Aquitaine.
             </p>
             <p style={{ fontSize: '0.9rem' }}>
-              📍 Pau, Pyrénées-Atlantiques (64000)<br />
-              📞 06 16 63 33 90<br />
-              ✉️ contact@futurexpress.fr
+              <MapPin size={14} strokeWidth={2} className="mr-2" /> Pau, Pyrénées-Atlantiques (64000)<br />
+              <Phone size={14} strokeWidth={2} className="mr-2" /> 06 16 63 33 90<br />
+              <Mail size={14} strokeWidth={2} className="mr-2" /> contact@futurexpress.fr
             </p>
           </div>
 
@@ -53,8 +54,8 @@ const Footer: React.FC = () => {
       </div>
 
       <div className="mobile-sticky-bar">
-        <a href="tel:0616633390" className="btn btn-dark">📞 Appeler</a>
-        <a href="/devis" className="btn btn-primary">📋 Devis Express</a>
+        <a href="tel:0616633390" className="btn btn-dark"><Phone size={16} strokeWidth={2} className="mr-2" /> Appeler</a>
+        <a href="/devis" className="btn btn-primary"><ClipboardList size={16} strokeWidth={2} className="mr-2" /> Devis Express</a>
       </div>
     </footer>
   );

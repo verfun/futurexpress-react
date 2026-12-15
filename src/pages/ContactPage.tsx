@@ -1,4 +1,5 @@
 import React from 'react'
+import { AlertTriangle, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import FloatingCta from '../components/FloatingCta'
@@ -30,18 +31,18 @@ const ContactPage: React.FC = () => {
 
         <section className="bg-light">
           <div className="container">
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 32, alignItems: 'start' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-2xl)', alignItems: 'start' }}>
               {/* Coordonnées */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-xl)' }}>
                 <div className="card">
-                  <div className="card-icon">📞</div>
+                  <div className="card-icon"><Phone size={20} strokeWidth={2} /></div>
                   <h3>Téléphone (régulation)</h3>
-                  <p style={{ marginBottom: 12 }}>
-                    <a href="tel:0616633390" style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--bleu-electrique)' }}>
+                  <p style={{ marginBottom: 'var(--space-sm)' }}>
+                    <a href="tel:0616633390" style={{ fontSize: 'var(--font-size-2xl)', fontWeight: 700, color: 'var(--bleu-electrique)' }}>
                       06 16 63 33 90
                     </a>
                   </p>
-                  <p style={{ marginBottom: 16 }}>
+                  <p style={{ marginBottom: 'var(--space-md)' }}>
                     Du lundi au vendredi
                     <br />
                     <strong>[8h00 – 18h00]</strong>
@@ -54,9 +55,9 @@ const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="card">
-                  <div className="card-icon">✉️</div>
+                  <div className="card-icon"><Mail size={20} strokeWidth={2} /></div>
                   <h3>Adresse Email</h3>
-                  <p style={{ marginBottom: 12 }}>
+                  <p style={{ marginBottom: 'var(--space-sm)' }}>
                     <a href="mailto:contact@futurexpress.fr" style={{ color: 'var(--bleu-electrique)', fontWeight: 600 }}>
                       contact@futurexpress.fr
                     </a>
@@ -65,9 +66,9 @@ const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="card">
-                  <div className="card-icon">📍</div>
+                  <div className="card-icon"><MapPin size={20} strokeWidth={2} /></div>
                   <h3>Siège &amp; Dépôt</h3>
-                  <p style={{ marginBottom: 12 }}>
+                  <p style={{ marginBottom: 'var(--space-sm)' }}>
                     <strong>FuturExpress</strong>
                     <br />
                     [Adresse complète à compléter]
@@ -81,7 +82,7 @@ const ContactPage: React.FC = () => {
               {/* Formulaire contact rapide */}
               {sent ? (
                 <div className="form-section" style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: '3rem', marginBottom: 16 }}>✅</div>
+                  <div style={{ fontSize: 'var(--font-size-7xl)', marginBottom: 'var(--space-md)' }}><CheckCircle2 size={40} strokeWidth={2} /></div>
                   <h3 style={{ justifyContent: 'center' }}>Message envoyé !</h3>
                   <p style={{ color: 'var(--gris-texte)' }}>
                     Merci pour votre message. Nous revenons vers vous très rapidement.
@@ -94,7 +95,7 @@ const ContactPage: React.FC = () => {
                   <input type="checkbox" name="botcheck" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
                   {status === 'error' && (
                     <div className="info-box error" role="alert" aria-live="polite">
-                      <strong>⚠️ Erreur d’envoi :</strong> {errorMessage}
+                      <strong><AlertTriangle size={16} strokeWidth={2} className="mr-1" /> Erreur d’envoi :</strong> {errorMessage}
                     </div>
                   )}
                   <div className="form-row">
@@ -165,8 +166,8 @@ const ContactPage: React.FC = () => {
                     />
                   </div>
                   <div className="form-group">
-                    <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontWeight: 'normal' }}>
-                      <input type="checkbox" required id="contact-terms" name="terms" style={{ marginTop: 4 }} />
+                    <label style={{ display: 'flex', gap: 'var(--space-xs)', alignItems: 'flex-start', fontWeight: 'normal' }}>
+                      <input type="checkbox" required id="contact-terms" name="terms" style={{ marginTop: 'var(--space-xs)' }} />
                       <span>
                         J’accepte le traitement de mes données selon la{' '}
                         <a href="/politique-confidentialite" style={{ color: 'var(--bleu-electrique)', textDecoration: 'underline' }}>
@@ -177,6 +178,7 @@ const ContactPage: React.FC = () => {
                     </label>
                   </div>
                   <button type="submit" className="btn btn-primary" disabled={sending}>
+
                     {sending ? 'Envoi en cours…' : 'Envoyer le message'}
                   </button>
                 </form>

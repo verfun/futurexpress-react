@@ -1,4 +1,5 @@
 import React from 'react'
+import { MapPin } from 'lucide-react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import FloatingCta from '../components/FloatingCta'
@@ -22,11 +23,11 @@ const ZonesTarbesPage: React.FC = () => {
         <section>
           <div className="container">
             <div className="info-box">
-              <strong>📍 Secteur couvert :</strong> Tarbes, Lourdes, Vic-en-Bigorre et le département des
+              <strong><MapPin size={16} strokeWidth={2} className="mr-1" /> Secteur couvert :</strong> Tarbes, Lourdes, Vic-en-Bigorre et le département des
               Hautes-Pyrénées (65). Axe Pau - Tarbes avec plusieurs départs par jour.
             </div>
 
-            <div className="cards-grid" style={{ marginTop: 40 }}>
+            <div className="cards-grid" style={{ marginTop: 'var(--space-xl)' }}>
               <div className="card">
                 <h3>Axe Pau - Tarbes régulier</h3>
                 <p>
@@ -50,7 +51,7 @@ const ZonesTarbesPage: React.FC = () => {
               </div>
             </div>
 
-            <div style={{ textAlign: 'center', marginTop: 40 }}>
+            <div style={{ textAlign: 'center', marginTop: 'var(--space-xl)' }}>
               <a href="/zones-desservies" className="btn btn-primary">
                 Retour vers toutes nos zones d'intervention
               </a>

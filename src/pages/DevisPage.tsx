@@ -1,4 +1,5 @@
 import React from 'react'
+import { AlertTriangle, CheckCircle2, Mail } from 'lucide-react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import { useWeb3Form } from '../hooks/useWeb3Form'
@@ -28,7 +29,7 @@ const DevisPage: React.FC = () => {
         <section className="bg-light">
           <div className="container" style={{ maxWidth: 800 }}>
             <div className="info-box success">
-              <strong>✉️ Alternative rapide :</strong> Vous pouvez aussi nous joindre directement au{' '}
+              <strong><Mail size={16} strokeWidth={2} className="mr-1" /> Alternative rapide :</strong> Vous pouvez aussi nous joindre directement au{' '}
               <a href="tel:0616633390">
                 <strong>06 16 63 33 90</strong>
               </a>{' '}
@@ -37,7 +38,7 @@ const DevisPage: React.FC = () => {
 
             {sent ? (
               <div className="form-section" style={{ textAlign: 'center' }}>
-                <div style={{ fontSize: '3rem', marginBottom: 16 }}>✅</div>
+                <div style={{ fontSize: 'var(--font-size-7xl)', marginBottom: 'var(--space-md)' }}><CheckCircle2 size={40} strokeWidth={2} /></div>
                 <h2>Merci ! Votre demande a bien été envoyée.</h2>
                 <p style={{ color: 'var(--gris-texte)', margin: '16px 0' }}>
                   Un membre de notre équipe reviendra vers vous très rapidement aux coordonnées fournies.
@@ -52,7 +53,7 @@ const DevisPage: React.FC = () => {
                 <input type="checkbox" name="botcheck" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
                 {status === 'error' && (
                   <div className="info-box error" role="alert" aria-live="polite">
-                    <strong>⚠️ Erreur d’envoi :</strong> {errorMessage}
+                    <strong><AlertTriangle size={16} strokeWidth={2} className="mr-1" /> Erreur d’envoi :</strong> {errorMessage}
                   </div>
                 )}
                 {/* Étape 1 */}
@@ -144,7 +145,7 @@ const DevisPage: React.FC = () => {
                 </div>
 
                 {/* Étape 2 */}
-                <h3 style={{ marginTop: 32 }}>
+                <h3 style={{ marginTop: 'var(--space-lg)' }}>
                   <span className="step-badge">2</span> Adresses &amp; Délais
                 </h3>
                 <div className="form-group">
@@ -199,7 +200,7 @@ const DevisPage: React.FC = () => {
                 </div>
 
                 {/* Étape 3 */}
-                <h3 style={{ marginTop: 32 }}>
+                <h3 style={{ marginTop: 'var(--space-lg)' }}>
                   <span className="step-badge">3</span> Vos Coordonnées
                 </h3>
                 <div className="form-row">
@@ -269,9 +270,9 @@ const DevisPage: React.FC = () => {
                   />
                 </div>
 
-                <div className="form-group" style={{ marginTop: 20 }}>
-                  <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontWeight: 'normal' }}>
-                    <input type="checkbox" required name="rgpd" style={{ marginTop: 4 }} />
+                <div className="form-group" style={{ marginTop: 'var(--space-md)' }}>
+                  <label style={{ display: 'flex', gap: 'var(--space-xs)', alignItems: 'flex-start', fontWeight: 'normal' }}>
+                    <input type="checkbox" required name="rgpd" style={{ marginTop: 'var(--space-xs)' }} />
                     <span>
                       En soumettant ce formulaire, j’accepte que mes données soient utilisées uniquement pour traiter
                       ma demande de devis conformément à la{' '}
@@ -287,9 +288,9 @@ const DevisPage: React.FC = () => {
                 </div>
 
                 <button type="submit" className="btn btn-primary btn-lg" style={{ width: '100%' }} disabled={sending}>
-                  {sending ? 'Envoi en cours…' : '✉️ Envoyer ma demande de devis gratuit'}
+                  {sending ? 'Envoi en cours…' : <><Mail size={16} strokeWidth={2} className="mr-1" /> Envoyer ma demande de devis gratuit</>}
                 </button>
-                <p style={{ textAlign: 'center', marginTop: 16, fontSize: '0.9rem', color: 'var(--gris-texte)' }}>
+                <p style={{ textAlign: 'center', marginTop: 'var(--space-md)', fontSize: '0.9rem', color: 'var(--gris-texte)' }}>
                   Aucun spam. Réponse uniquement sur votre demande.
                 </p>
               </form>

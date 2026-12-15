@@ -14,7 +14,7 @@ const ReferencesTemoignagesPage: React.FC = () => {
           <div className="container">
             <div style={{ maxWidth: 800, margin: '0 auto' }}>
               <h2 style={{ marginTop: 0, color: 'var(--bleu-nuit)' }}>Avis Clients & Références B2B</h2>
-              <p style={{ color: 'var(--gris-texte)', marginBottom: 32, fontSize: '1.1rem' }}>
+              <p style={{ color: 'var(--gris-texte)', marginBottom: 'var(--space-xl)', fontSize: 'var(--font-size-lg)' }}>
                 La satisfaction de nos partenaires est notre priorité. Découvrez leurs retours d'expérience.
               </p>
 
@@ -39,8 +39,8 @@ const ReferencesTemoignagesPage: React.FC = () => {
                 />
               </div>
 
-              <div style={{ marginTop: 48, paddingTop: 24, borderTop: '1px solid var(--gris-bordure)' }}>
-                <p style={{ color: 'var(--gris-texte)', fontSize: '0.9rem' }}>
+              <div style={{ marginTop: 'var(--space-3xl)', paddingTop: 'var(--space-xl)', borderTop: '1px solid var(--gris-bordure)' }}>
+                <p style={{ color: 'var(--gris-texte)', fontSize: 'var(--font-size-sm)' }}>
                   Vous aussi, témoignez de votre expérience avec FuturExpress. Contactez-nous pour partager votre avis ou devenir l'un de nos référents B2B.
                 </p>
               </div>

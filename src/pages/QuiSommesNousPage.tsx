@@ -1,4 +1,5 @@
 import React from 'react'
+import { CheckCircle2, ClipboardList, Clock, Phone, ShieldCheck } from 'lucide-react'
 import Card from '../components/Card'
 import Button from '../components/Button'
 import Footer from '../components/Footer'
@@ -7,25 +8,25 @@ import FloatingCta from '../components/FloatingCta'
 
 const engagements = [
   {
-    icon: '⏱️',
+    icon: <Clock size={20} strokeWidth={2} />,
     title: 'Ponctualité & Respect des délais',
     description:
       'Respect strict des horaires d’enlèvement et de livraison convenus. En cas d’aléa de circulation, vous êtes prévenu en temps réel.',
   },
   {
-    icon: '🛡️',
+    icon: <ShieldCheck size={20} strokeWidth={2} />,
     title: 'Sécurité & Intégrité',
     description:
       'Marchandises sanglées, arrimées et protégées à bord de nos véhicules. Aucune détérioration, aucune perte.',
   },
   {
-    icon: '📞',
+    icon: <Phone size={20} strokeWidth={2} />,
     title: 'Communication Directe',
     description:
       'Un interlocuteur unique dédié et joignable à tout moment. Pas d’intermédiaire ni de plateforme d’appel impersonnelle.',
   },
   {
-    icon: '📋',
+    icon: <ClipboardList size={20} strokeWidth={2} />,
     title: 'Preuve de Livraison (POD)',
     description:
       'Émargement systématique du récépissé ou CMR au moment du dépôt, transmis immédiatement sur simple demande.',
@@ -57,17 +58,17 @@ const QuiSommesNousPage: React.FC = () => {
 
         <section>
           <div className="container">
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 40, alignItems: 'start' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 'var(--space-3xl)', alignItems: 'start' }}>
               <div>
-                <h2 style={{ fontSize: '2rem', marginBottom: 20 }}>
+                <h2 style={{ fontSize: 'var(--font-size-4xl)', marginBottom: 'var(--space-md)' }}>
                   L’exigence du transport routier léger au service des professionnels
                 </h2>
-                <p style={{ marginBottom: 16, color: 'var(--gris-texte)' }}>
+                <p style={{ marginBottom: 'var(--space-md)', color: 'var(--gris-texte)' }}>
                   Basée à Pau (64), <strong>FuturExpress</strong> est une entreprise spécialisée dans le transport
                   public routier léger de marchandises avec des véhicules d’un poids total autorisé en charge (PTAC)
                   inférieur ou égal à 3,5 tonnes.
                 </p>
-                <p style={{ marginBottom: 16, color: 'var(--gris-texte)' }}>
+                <p style={{ marginBottom: 'var(--space-md)', color: 'var(--gris-texte)' }}>
                   Créée pour répondre aux besoins de réactivité et de sécurité des entreprises locales (industriels,
                   commerçants, e-commerçants, BTP, artisans), notre société met à votre disposition une organisation
                   rigoureuse, une flotte récente et du personnel qualifié.
@@ -79,27 +80,27 @@ const QuiSommesNousPage: React.FC = () => {
               <div
                 style={{
                   background: 'var(--gris-clair)',
-                  padding: 32,
+                  padding: 'var(--space-xl)',
                   borderRadius: 'var(--radius)',
                   boxShadow: 'var(--shadow)',
                 }}
               >
-                <h3 style={{ marginBottom: 16 }}>Statut Légal &amp; Garanties</h3>
-                <ul style={{ display: 'flex', flexDirection: 'column', gap: 12, listStyle: 'none' }}>
+                <h3 style={{ marginBottom: 'var(--space-md)' }}>Statut Légal &amp; Garanties</h3>
+                <ul style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)', listStyle: 'none' }}>
                   <li>
-                    ✔️ <strong>Attestation de capacité :</strong> Titulaire de l’attestation de capacité
+                    <CheckCircle2 size={16} strokeWidth={2} className="mr-1" /><strong>Attestation de capacité :</strong> Titulaire de l’attestation de capacité
                     professionnelle au transport routier léger de marchandises (&lt; 3,5t).
                   </li>
                   <li>
-                    ✔️ <strong>Registre des Transporteurs :</strong> Société régulièrement inscrite au Registre des
+                    <CheckCircle2 size={16} strokeWidth={2} className="mr-1" /><strong>Registre des Transporteurs :</strong> Société régulièrement inscrite au Registre des
                     Transporteurs de la DREAL Nouvelle-Aquitaine.
                   </li>
                   <li>
-                    ✔️ <strong>Assurances Professionnelles :</strong> Couverture Responsabilité Civile Professionnelle
+                    <CheckCircle2 size={16} strokeWidth={2} className="mr-1" /><strong>Assurances Professionnelles :</strong> Couverture Responsabilité Civile Professionnelle
                     + Assurance marchandises transportées (Ad Valorem / Ad Torem).
                   </li>
                   <li>
-                    ✔️ <strong>Licences de transport :</strong> Licences intérieures en règle pour chaque véhicule de
+                    <CheckCircle2 size={16} strokeWidth={2} className="mr-1" /><strong>Licences de transport :</strong> Licences intérieures en règle pour chaque véhicule de
                     la flotte.
                   </li>
                 </ul>
@@ -129,22 +130,22 @@ const QuiSommesNousPage: React.FC = () => {
             <h2 className="section-title">Chiffres clés &amp; Moyens</h2>
             <p className="section-subtitle">Une structure dimensionnée pour la réactivité.</p>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-lg)' }}>
               {stats.map((stat) => (
                 <div
                   key={stat.label}
                   style={{
                     background: 'var(--gris-clair)',
-                    padding: 30,
+                    padding: 'var(--space-xl)',
                     borderRadius: 'var(--radius)',
                     flex: 1,
                     minWidth: 200,
                     textAlign: 'center',
                   }}
                 >
-                  <div style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--bleu-electrique)' }}>{stat.value}</div>
+                  <div style={{ fontSize: 'var(--font-size-6xl)', fontWeight: 800, color: 'var(--bleu-electrique)' }}>{stat.value}</div>
                   <strong>{stat.label}</strong>
-                  <p style={{ color: 'var(--gris-texte)', fontSize: '0.9rem' }}>{stat.text}</p>
+                  <p style={{ color: 'var(--gris-texte)', fontSize: 'var(--font-size-sm)' }}>{stat.text}</p>
                 </div>
               ))}
             </div>
@@ -161,7 +162,7 @@ const QuiSommesNousPage: React.FC = () => {
         >
           <div className="container">
             <h2>Prêt à expédier vos marchandises avec FuturExpress ?</h2>
-            <p style={{ color: '#CED4DA', margin: '16px 0 32px' }}>
+            <p style={{ color: '#CED4DA', margin: 'var(--space-sm) 0 var(--space-xl)' }}>
               Contactez-nous dès aujourd’hui pour étudier votre besoin de transport.
             </p>
             <Button href="/devis" variant="primary" className="btn-lg">

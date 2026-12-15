@@ -1,4 +1,5 @@
 import React from 'react'
+import { Package } from 'lucide-react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import FloatingCta from '../components/FloatingCta'
@@ -23,11 +24,11 @@ const ServicesTransportPalettesPage: React.FC = () => {
         <section>
           <div className="container">
             <div className="info-box">
-              <strong>📦 Capacité :</strong> Véhicules adaptés pour le transport de 1 à 6 palettes Europe (80x120)
+              <strong><Package size={16} strokeWidth={2} className="mr-1" /> Capacité :</strong> Véhicules adaptés pour le transport de 1 à 6 palettes Europe (80x120)
               selon le gabarit de votre marchandise.
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 32 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-xl)' }}>
               <div className="card">
                 <h3>Hayon élévateur</h3>
                 <p>
@@ -51,7 +52,7 @@ const ServicesTransportPalettesPage: React.FC = () => {
               </div>
             </div>
 
-            <div style={{ textAlign: 'center', marginTop: 40 }}>
+            <div style={{ textAlign: 'center', marginTop: 'var(--space-xl)' }}>
               <Button href="/devis" variant="primary" className="btn-lg">
                 Demander un devis pour palette
               </Button>

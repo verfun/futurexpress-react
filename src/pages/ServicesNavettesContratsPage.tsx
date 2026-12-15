@@ -1,4 +1,5 @@
 import React from 'react'
+import { RefreshCw } from 'lucide-react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import FloatingCta from '../components/FloatingCta'
@@ -23,11 +24,11 @@ const ServicesNavettesContratsPage: React.FC = () => {
         <section>
           <div className="container">
             <div className="info-box">
-              <strong>🔄 Récurrence :</strong> Lignes régulières et tournées planifiées pour industriels et
+              <strong><RefreshCw size={16} strokeWidth={2} className="mr-1" /> Récurrence :</strong> Lignes régulières et tournées planifiées pour industriels et
               distributeurs. Mise à disposition hebdomadaire selon vos besoins.
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 32 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-xl)' }}>
               <div className="card">
                 <h3>Lignes régulières</h3>
                 <p>
@@ -51,7 +52,7 @@ const ServicesNavettesContratsPage: React.FC = () => {
               </div>
             </div>
 
-            <div style={{ textAlign: 'center', marginTop: 40 }}>
+            <div style={{ textAlign: 'center', marginTop: 'var(--space-xl)' }}>
               <Button href="/devis" variant="primary" className="btn-lg">
                 Demander un contrat de navette
               </Button>

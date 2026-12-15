@@ -1,4 +1,5 @@
 import React from 'react'
+import { Zap } from 'lucide-react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import FloatingCta from '../components/FloatingCta'
@@ -23,11 +24,11 @@ const ServicesLivraisonExpressPage: React.FC = () => {
         <section>
           <div className="container">
             <div className="info-box">
-              <strong>⚡ Délai :</strong> Réponse sous 30 minutes aux horaires ouvrés. Enlèvement immédiat et livraison
+              <strong><Zap size={16} strokeWidth={2} className="mr-1" /> Délai :</strong> Réponse sous 30 minutes aux horaires ouvrés. Enlèvement immédiat et livraison
               directe pour vos envois urgents sur Pau et toute la région.
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 32 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-xl)' }}>
               <div className="card">
                 <h3>Enlèvement immédiat</h3>
                 <p>
@@ -51,7 +52,7 @@ const ServicesLivraisonExpressPage: React.FC = () => {
               </div>
             </div>
 
-            <div style={{ textAlign: 'center', marginTop: 40 }}>
+            <div style={{ textAlign: 'center', marginTop: 'var(--space-xl)' }}>
               <Button href="/devis" variant="primary" className="btn-lg">
                 Demander un devis express
               </Button>

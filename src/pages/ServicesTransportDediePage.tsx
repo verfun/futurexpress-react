@@ -1,4 +1,5 @@
 import React from 'react'
+import { Truck } from 'lucide-react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import FloatingCta from '../components/FloatingCta'
@@ -23,11 +24,11 @@ const ServicesTransportDediePage: React.FC = () => {
         <section>
           <div className="container">
             <div className="info-box">
-              <strong>🚚 Exclusivité :</strong> Un véhicule 100% réservé à votre chargement. Aucune sous-traitance ni
+              <strong><Truck size={16} strokeWidth={2} className="mr-1" /> Exclusivité :</strong> Un véhicule 100% réservé à votre chargement. Aucune sous-traitance ni
                               détour, sécurité optimale garantie de bout en bout.
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 32 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-xl)' }}>
               <div className="card">
                 <h3>Véhicule dédié</h3>
                 <p>
@@ -51,7 +52,7 @@ const ServicesTransportDediePage: React.FC = () => {
               </div>
             </div>
 
-            <div style={{ textAlign: 'center', marginTop: 40 }}>
+            <div style={{ textAlign: 'center', marginTop: 'var(--space-xl)' }}>
               <Button href="/devis" variant="primary" className="btn-lg">
                 Demander un transport dédié
               </Button>

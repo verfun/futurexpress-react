@@ -38,8 +38,6 @@ export function useWeb3Form({ subject, fromName }: UseWeb3FormOptions): UseWeb3F
 
     const form = event.currentTarget
     const formData = new FormData(form)
-    // DEBUG
-    console.log('DEBUG KEY:', import.meta.env.VITE_WEB3FORMS_KEY)
     const accessKey = import.meta.env.VITE_WEB3FORMS_KEY
     formData.set('access_key', accessKey || '')
     formData.set('subject', subject)

@@ -1,4 +1,5 @@
 import React from 'react'
+import { Flag, MapPin } from 'lucide-react'
 import Card from '../components/Card'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
@@ -59,7 +60,7 @@ const ZonesDeserviesPage: React.FC = () => {
               {zones.map((zone) => (
                 <Card
                   key={zone.title}
-                  icon="📍"
+                  icon={<MapPin size={20} strokeWidth={2} />}
                   title={zone.title}
                   description={zone.description}
                   linkText={zone.linkText}
@@ -68,8 +69,8 @@ const ZonesDeserviesPage: React.FC = () => {
               ))}
             </div>
 
-            <div className="info-box" style={{ marginTop: 40 }}>
-              <h3 style={{ marginBottom: 10 }}>🇫🇷 Déplacements Nationaux &amp; Île-de-France</h3>
+            <div className="info-box" style={{ marginTop: 'var(--space-xl)' }}>
+              <h3 style={{ marginBottom: 'var(--space-sm)' }}><Flag size={16} strokeWidth={2} className="mr-1" /> Déplacements Nationaux &amp; Île-de-France</h3>
               <p style={{ color: 'var(--gris-texte)' }}>
                 Sur simple réservation, nous organisons vos transports dédiés depuis le Béarn vers Bordeaux, Toulouse,
                 Nantes, Lyon et la région parisienne sans rupture de charge.
