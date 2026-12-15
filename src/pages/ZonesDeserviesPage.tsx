@@ -2,6 +2,7 @@ import React from 'react'
 import Card from '../components/Card'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
+import FloatingCta from '../components/FloatingCta'
 
 const zones = [
   {
@@ -37,6 +38,7 @@ const ZonesDeserviesPage: React.FC = () => {
   return (
     <>
       <Header />
+      <FloatingCta />
       <main>
         <div className="page-header">
           <div className="container">

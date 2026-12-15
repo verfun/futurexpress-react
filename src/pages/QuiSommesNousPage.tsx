@@ -3,6 +3,7 @@ import Card from '../components/Card'
 import Button from '../components/Button'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
+import FloatingCta from '../components/FloatingCta'
 
 const engagements = [
   {
@@ -42,6 +43,7 @@ const QuiSommesNousPage: React.FC = () => {
   return (
     <>
       <Header />
+      <FloatingCta />
       <main>
         <div className="page-header">
           <div className="container">

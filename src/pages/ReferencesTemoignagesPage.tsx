@@ -1,12 +1,14 @@
 import React from 'react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
+import FloatingCta from '../components/FloatingCta'
 import Card from '../components/Card'
 
 const ReferencesTemoignagesPage: React.FC = () => {
   return (
     <>
       <Header />
+      <FloatingCta />
       <main>
         <section className="bg-light">
           <div className="container">

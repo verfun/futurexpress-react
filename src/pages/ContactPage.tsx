@@ -1,6 +1,7 @@
 import React from 'react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
+import FloatingCta from '../components/FloatingCta'
 import { useWeb3Form } from '../hooks/useWeb3Form'
 
 const ContactPage: React.FC = () => {
@@ -15,6 +16,7 @@ const ContactPage: React.FC = () => {
   return (
     <>
       <Header />
+      <FloatingCta />
       <main>
         <div className="page-header">
           <div className="container">

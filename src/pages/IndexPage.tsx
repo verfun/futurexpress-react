@@ -4,6 +4,7 @@ import Card from '../components/Card'
 import Button from '../components/Button'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
+import FloatingCta from '../components/FloatingCta'
 
 const reassurance = [
   { title: '📜 Attestation de Capacité', text: 'Transporteur inscrit au registre officiel' },
@@ -117,6 +118,7 @@ const IndexPage: React.FC = () => {
   return (
     <>
       <Header />
+      <FloatingCta />
       <main>
         <Hero
           title={
