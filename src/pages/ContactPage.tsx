@@ -1,14 +1,16 @@
-import React, { useState } from 'react'
+import React from 'react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
+import { useWeb3Form } from '../hooks/useWeb3Form'
 
 const ContactPage: React.FC = () => {
-  const [sent, setSent] = useState(false)
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setSent(true)
-  }
+  const FORM_NAME = 'Contact'
+  const { status, errorMessage, handleSubmit } = useWeb3Form({
+    subject: 'Nouveau message depuis la page Contact',
+    fromName: 'FuturExpress — Contact',
+  })
+  const sent = status === 'sent'
+  const sending = status === 'sending'
 
   return (
     <>
@@ -84,8 +86,15 @@ const ContactPage: React.FC = () => {
                   </p>
                 </div>
               ) : (
-                <form className="form-section" id="contactForm" autoComplete="off" onSubmit={handleSubmit}>
+                <form className="form-section" id="contactForm" name={FORM_NAME} autoComplete="off" onSubmit={handleSubmit}>
                   <h3>Envoyez-nous un message</h3>
+                  {/* Honeypot anti-spam Web3Forms (ne pas remplir) */}
+                  <input type="checkbox" name="botcheck" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
+                  {status === 'error' && (
+                    <div className="info-box error" role="alert" aria-live="polite">
+                      <strong>⚠️ Erreur d’envoi :</strong> {errorMessage}
+                    </div>
+                  )}
                   <div className="form-row">
                     <div className="form-group">
                       <label htmlFor="contact-name">
@@ -132,7 +141,7 @@ const ContactPage: React.FC = () => {
                   </div>
                   <div className="form-group">
                     <label htmlFor="contact-subject">Sujet de votre message</label>
-                    <select id="contact-subject" className="form-control">
+                    <select id="contact-subject" className="form-control" name="subject_select">
                       <option>Demande d’information générale</option>
                       <option>Suivi de livraison en cours</option>
                       <option>Demande de devis (rapide)</option>
@@ -145,6 +154,7 @@ const ContactPage: React.FC = () => {
                     </label>
                     <textarea
                       id="contact-message"
+                      name="message"
                       className="form-control"
                       rows={5}
                       required
@@ -164,8 +174,8 @@ const ContactPage: React.FC = () => {
                       </span>
                     </label>
                   </div>
-                  <button type="submit" className="btn btn-primary">
-                    Envoyer le message
+                  <button type="submit" className="btn btn-primary" disabled={sending}>
+                    {sending ? 'Envoi en cours…' : 'Envoyer le message'}
                   </button>
                 </form>
               )}

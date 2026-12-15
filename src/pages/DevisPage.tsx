@@ -1,15 +1,16 @@
-import React, { useState } from 'react'
+import React from 'react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
+import { useWeb3Form } from '../hooks/useWeb3Form'
 
 const DevisPage: React.FC = () => {
-  const [sent, setSent] = useState(false)
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setSent(true)
-    window.scrollTo(0, 0)
-  }
+  const FORM_NAME = 'Devis'
+  const { status, errorMessage, handleSubmit } = useWeb3Form({
+    subject: 'Nouvelle demande de devis',
+    fromName: 'FuturExpress — Devis',
+  })
+  const sent = status === 'sent'
+  const sending = status === 'sending'
 
   return (
     <>
@@ -46,7 +47,14 @@ const DevisPage: React.FC = () => {
                 </a>
               </div>
             ) : (
-              <form id="quoteForm" className="form-section" onSubmit={handleSubmit}>
+              <form id="quoteForm" className="form-section" name={FORM_NAME} onSubmit={handleSubmit}>
+                {/* Honeypot anti-spam Web3Forms (ne pas remplir) */}
+                <input type="checkbox" name="botcheck" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
+                {status === 'error' && (
+                  <div className="info-box error" role="alert" aria-live="polite">
+                    <strong>⚠️ Erreur d’envoi :</strong> {errorMessage}
+                  </div>
+                )}
                 {/* Étape 1 */}
                 <h3>
                   <span className="step-badge">1</span> Nature de la marchandise
@@ -263,7 +271,7 @@ const DevisPage: React.FC = () => {
 
                 <div className="form-group" style={{ marginTop: 20 }}>
                   <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontWeight: 'normal' }}>
-                    <input type="checkbox" required style={{ marginTop: 4 }} />
+                    <input type="checkbox" required name="rgpd" style={{ marginTop: 4 }} />
                     <span>
                       En soumettant ce formulaire, j’accepte que mes données soient utilisées uniquement pour traiter
                       ma demande de devis conformément à la{' '}
@@ -278,8 +286,8 @@ const DevisPage: React.FC = () => {
                   </label>
                 </div>
 
-                <button type="submit" className="btn btn-primary btn-lg" style={{ width: '100%' }}>
-                  ✉️ Envoyer ma demande de devis gratuit
+                <button type="submit" className="btn btn-primary btn-lg" style={{ width: '100%' }} disabled={sending}>
+                  {sending ? 'Envoi en cours…' : '✉️ Envoyer ma demande de devis gratuit'}
                 </button>
                 <p style={{ textAlign: 'center', marginTop: 16, fontSize: '0.9rem', color: 'var(--gris-texte)' }}>
                   Aucun spam. Réponse uniquement sur votre demande.

@@ -249,6 +249,7 @@ footer { background: var(--bleu-nuit); color: #CED4DA; padding: 60px 0 0; }
 .info-box { background: #E7F0FF; border-left: 4px solid var(--bleu-electrique); padding: 20px 24px; border-radius: 8px; margin: 24px 0; }
 .info-box.warning { background: #FFF3CD; border-color: #FFC107; }
 .info-box.success { background: #D4EDDA; border-color: #28A745; }
+.info-box.error { background: #F8D7DA; border-color: #DC3545; }
 
 /* Responsive */
 @media (max-width: 1200px) {
