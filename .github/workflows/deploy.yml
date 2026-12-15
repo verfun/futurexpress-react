@@ -7,6 +7,7 @@ on:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    environment: secret
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -22,5 +23,5 @@ jobs:
 
       - name: Build app
         env:
-          VITE_WEB3FORMS_KEY: ${{ vars.VITE_WEB3FORMS_KEY }}
+          VITE_WEB3FORMS_KEY: ${{ secrets.VITE_WEB3FORMS_KEY }}
         run: npm run build
