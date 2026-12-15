@@ -1,18 +1,78 @@
 import React from 'react'
-import { Link, Outlet } from 'react-router-dom'
+import Card from '../components/Card'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
+
+const services = [
+  {
+    icon: '⚡',
+    title: 'Transport Express & Coursier',
+    description:
+      'Pour vos plis, pièces détachées et marchandises sensibles au temps. Enlèvement immédiat et livraison directe.',
+    href: '/services/livraison-express',
+  },
+  {
+    icon: '📦',
+    title: 'Transport de Palettes',
+    description:
+      'Palettes Europe, industrielles ou hors gabarit. Véhicules hayon + transpalette à bord pour une manutention complète.',
+    href: '/services/transport-palettes',
+  },
+  {
+    icon: '🚚',
+    title: 'Messagerie & Transport Dédié',
+    description:
+      'Le véhicule et le chauffeur sont 100% dédiés à votre chargement. Zéro rupture, zéro consolidation, sécurité maximale.',
+    href: '/services/transport-dedie',
+  },
+  {
+    icon: '🏙️',
+    title: 'Livraison Dernier Kilomètre',
+    description:
+      'Distribution détaillée auprès de vos clients finaux dans Pau et son agglomération. Retour de POD systématique.',
+    href: '/services/dernier-kilometre',
+  },
+  {
+    icon: '🔄',
+    title: 'Navettes & Contrats Récurrents',
+    description:
+      'Flux réguliers inter-sites, tournées planifiées et mise à disposition hebdomadaire pour industriels et distributeurs.',
+    href: '/services/navettes-contrats',
+  },
+]
 
 const ServicesIndexPage: React.FC = () => {
   return (
     <>
       <Header />
       <main>
-        <h1 className="section-title">Nos services</h1>
-        <p className="section-subtitle">
-          Nous proposons une gamme complète de services de transport et de logistique adaptés à vos besoins.
-        </p>
-        <Outlet />
+        <div className="page-header">
+          <div className="container">
+            <h1>Nos Services de Transport</h1>
+            <p>
+              Une gamme complète de solutions logistiques adaptées aux professionnels du Béarn, du Pays Basque et de
+              Nouvelle-Aquitaine.
+            </p>
+          </div>
+        </div>
+
+        <section>
+          <div className="container">
+            <div className="cards-grid">
+              {services.map((service) => (
+                <Card
+                  key={service.title}
+                  icon={service.icon}
+                  title={service.title}
+                  description={service.description}
+                  linkText="Découvrir"
+                  linkHref={service.href}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
         <Footer />
       </main>
     </>
